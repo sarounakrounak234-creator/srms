@@ -1,0 +1,23 @@
+{
+  "overview": "Student Result Management System (SRMS) with dual interfaces — a student-facing portal for searching and viewing results, and a protected admin dashboard for managing classes, subjects, students, results, and notices.",
+  "features": [
+    "Student result search by Roll ID and class",
+    "Per-subject marks with total and percentage",
+    "Print/download result option",
+    "Admin dashboard with stat cards",
+    "Admin CRUD for classes, subjects, students, results, notices",
+    "Internet Identity admin authentication",
+    "Notice board on home page",
+    "Visually distinct frontend and admin interfaces"
+  ],
+  "category": "productivity",
+  "tags": [
+    "education",
+    "student",
+    "results",
+    "admin",
+    "school",
+    "management"
+  ],
+  "last_updated": "2026-04-21T05:27:46.086Z"
+}

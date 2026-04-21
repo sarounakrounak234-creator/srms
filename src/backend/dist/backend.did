@@ -1,0 +1,109 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type SubjectResult = 
+ record {
+   marks: nat;
+   subject: Subject;
+ };
+type SubjectInput = record {name: text;};
+type Subject = 
+ record {
+   id: nat;
+   name: text;
+ };
+type StudentResultSummary = 
+ record {
+   percentage: float64;
+   results: vec SubjectResult;
+   student: Student;
+   total: nat;
+ };
+type StudentInput = 
+ record {
+   classId: nat;
+   name: text;
+   rollId: text;
+ };
+type Student = 
+ record {
+   classId: nat;
+   id: nat;
+   name: text;
+   rollId: text;
+ };
+type ResultInput = 
+ record {
+   marks: nat;
+   studentRollId: text;
+   subjectId: nat;
+ };
+type Result = 
+ record {
+   id: nat;
+   marks: nat;
+   studentRollId: text;
+   subjectId: nat;
+ };
+type NoticeInput = 
+ record {
+   content: text;
+   title: text;
+ };
+type Notice = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   id: nat;
+   title: text;
+ };
+type ClassInput = record {name: text;};
+type Class = 
+ record {
+   id: nat;
+   name: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addClass: (input: ClassInput) -> (Class);
+  addNotice: (input: NoticeInput) -> (Notice);
+  addResult: (input: ResultInput) -> (Result);
+  addStudent: (input: StudentInput) -> (Student);
+  addSubject: (input: SubjectInput) -> (Subject);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteClass: (id: nat) -> (bool);
+  deleteNotice: (id: nat) -> (bool);
+  deleteResult: (id: nat) -> (bool);
+  deleteStudent: (id: nat) -> (bool);
+  deleteSubject: (id: nat) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getClass: (id: nat) -> (opt Class) query;
+  getClasses: () -> (vec Class) query;
+  getDashboardStats: () ->
+   (record {
+      totalClasses: nat;
+      totalResults: nat;
+      totalStudents: nat;
+      totalSubjects: nat;
+    }) query;
+  getNotice: (id: nat) -> (opt Notice) query;
+  getNotices: () -> (vec Notice) query;
+  getResult: (id: nat) -> (opt Result) query;
+  getResults: () -> (vec Result) query;
+  getStudent: (id: nat) -> (opt Student) query;
+  getStudents: () -> (vec Student) query;
+  getSubject: (id: nat) -> (opt Subject) query;
+  getSubjects: () -> (vec Subject) query;
+  isCallerAdmin: () -> (bool) query;
+  searchStudentResult: (rollId: text, classId: nat) ->
+   (opt StudentResultSummary) query;
+  updateClass: (id: nat, input: ClassInput) -> (bool);
+  updateNotice: (id: nat, input: NoticeInput) -> (bool);
+  updateResult: (id: nat, input: ResultInput) -> (bool);
+  updateStudent: (id: nat, input: StudentInput) -> (bool);
+  updateSubject: (id: nat, input: SubjectInput) -> (bool);
+}

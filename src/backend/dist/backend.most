@@ -1,0 +1,61 @@
+// Version: 1.0.0
+type Class__199118982 = {id : Nat; name : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Notice__313028600 =
+  {content : Text; createdAt : Timestamp__301639476; id : Nat; title : Text};
+type Result__480869361 =
+  {id : Nat; marks : Nat; studentRollId : Text; subjectId : Nat};
+type Student__26715999 =
+  {classId : Nat; id : Nat; name : Text; rollId : Text};
+type Subject__69355533 = {id : Nat; name : Text};
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable classes :
+    {
+      var root : Node__46230540<Nat, Class__199118982>;
+      var size : Nat__490723111
+    };
+  stable nextClassId : {var val : Nat};
+  stable nextNoticeId : {var val : Nat};
+  stable nextResultId : {var val : Nat};
+  stable nextStudentId : {var val : Nat};
+  stable nextSubjectId : {var val : Nat};
+  stable notices :
+    {
+      var root : Node__46230540<Nat, Notice__313028600>;
+      var size : Nat__490723111
+    };
+  stable results :
+    {
+      var root : Node__46230540<Nat, Result__480869361>;
+      var size : Nat__490723111
+    };
+  stable students :
+    {
+      var root : Node__46230540<Nat, Student__26715999>;
+      var size : Nat__490723111
+    };
+  stable subjects :
+    {
+      var root : Node__46230540<Nat, Subject__69355533>;
+      var size : Nat__490723111
+    }
+};
